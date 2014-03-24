@@ -1,5 +1,7 @@
 **CPU:** Ralink RT2880 SoC (MIPS 4KEc) at 266MHz
+
 **RAM:** 32MB
+
 **Flash:** 4MB, factory mapped:
     0x000000 - 0x050000 uBoot (MAC address and RT2872 firmware at 0x40000)
     0x050000 - 0x130000 Linux Kernel
