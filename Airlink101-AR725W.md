@@ -1,20 +1,36 @@
-**CPU:** Ralink RT2880 SoC (MIPS 4KEc) at 266MHz
+The Airlink101 AR725W is a 802.11n router from about 2008. It notably supports the 5.8GHz band on channels that do not require DFS.
 
-**RAM:** 32MB
+### Tech Specs
 
-**Flash:** 4MB, factory mapped:
-    0x000000 - 0x050000 uBoot (MAC address and RT2872 firmware at 0x40000)
-    0x050000 - 0x130000 Linux Kernel
-    0x130000 - 0x390000 RootFS
-    0x390000 - 0x3e0000 LANGUAGE_PACK
-    0x3e0000 - 0x3f0000 NVRAM
-    0x3f0000 - 0x400000 NVRAM_FACTORY
-    Note: the base address in u-Boot is 0xBC400000.
-**Ethernet:** 100Mbit on a 5-port IP175E switch
-**Wireless:** Ralink RT2872 with 2.4 and 5.8GHz N support, but only one radio
-Expansion: None
-**JTAG:** No idea
-**Serial:** 57600bps, J6 on the board (unpopulated)
+* **CPU:** Ralink RT2880 SoC (MIPS 4KEc) at 266MHz
+* **RAM:** 32MB
+* **Flash:** 4MB
+* **Ethernet:** 100Mbit on a 5-port IP175E switch
+* **Wireless:** Ralink RT2872, supports 2.4GHz and 5.8GHz
+* **Expansion:** None
+* **JTAG:** No idea
+* **Serial:** 57600bps, Linux sees as ttyS1
 
-        (   ) (RXD) (   ) (   ) (TXD) <
-              (   ) (GND) (   ) (VCC)
+### Factory firmware flash map
+
+The flash is mapped at `0xBC400000`.
+
+```
+0x000000 - 0x050000 uBoot
+    0x30000 uBoot environment
+    0x40000 MAC address (at 0x40004) and RT2872 EEPROM data
+
+0x050000 - 0x130000 Linux Kernel
+0x130000 - 0x390000 RootFS
+0x390000 - 0x3e0000 LANGUAGE_PACK
+0x3e0000 - 0x3f0000 NVRAM
+0x3f0000 - 0x400000 NVRAM_FACTORY
+```
+
+### Serial port connection
+
+The serial port is connected at J6 on the board.
+```
+    (   ) (RXD) (   ) (   ) (TXD) <
+          (   ) (GND) (   ) (VCC)
+```
