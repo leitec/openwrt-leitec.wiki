@@ -42,7 +42,7 @@ The bootloader expects a uImage kernel at `0xBC450000`. Alternatively, it can lo
 
 The `NVRAM_FACTORY` partition is a bit of a mystery. There is little there and it is seemingly not related to the factory defaults. I have erased both the `NVRAM` and `NVRAM_FACTORY` partitions without problems. The firmware recreates `NVRAM` at boot time or with `nvram restore`. The `LANGUAGE_PACK` partition is a bit of a mystery as well. It is erased when flashing a new image via the firmware's web or TFTP interfaces. I have so far not seen any data in there. This is thus an upper limit on size when flashing new images via the web or TFTP interfaces.
 
-Both the web and TFTP interfaces require an image with the Gemtek header.
+Both the web and TFTP interfaces require an image with a 32-byte Gemtek header.
 
 **OpenWRT:** The OpenWRT port uses only the `kernel` and `rootfs` partitions to allow for more room. The kernel fits into the same sized partition (896k), although this should be easily changed. The system automatically creates a subpartition `rootfs_data` as is standard with OpenWRT. This contains the JFFS2 read-write overlay. This stretches from the first aligned block after the squashfs v4 `rootfs` to the end of the flash. There is an additional defined partition `firmware` that is the entire space from `kernel` to the end, for easy firmware upgrades via `sysupgrade`.
 
@@ -64,7 +64,7 @@ The one critical thing is to **NEVER**, **_EVER_** unprotect the u-Boot partitio
 
 The "safe" flash area is `0xBC450000-0xBC7FFFFF`. This is the kernel, rootfs and the two NVRAM partitions. This is the area that you can effectively screw up and recover, provided you have the serial console working. Without the console, though, a broken firmware means a broken router. The bootloader doesn't have any way to recover without the console. There's a TFTP _client_ but not a TFTP _server_, and the client doesn't try to do anything on its own when it finds an unbootable flash. There doesn't seem to be any sort of procedure with the reset button or whatnot to bring it into recovery mode, either.
 
-Here's an example of how to load a file `firmware.bin` via TFTP onto flash. In this example, the TFTP server is a PC at 192.168.1.100 (defaults to 192.168.3.79) and the client takes 192.168.1.1 (defaults to 192.168.3.244). `0x8a800000` is a safe RAM address to load things into.
+Here's an example of how to load a file `firmware.bin` via TFTP onto flash. In this example, the TFTP server is a PC at 192.168.1.100 (defaults to 192.168.3.79) and the client takes 192.168.1.1 (defaults to 192.168.3.244). `0x8a800000` is a safe RAM address to load things into. Images flashed this way must begin with a uImage header and not the 32-byte Gemtek header.
 ```
 setenv ipaddr 192.168.1.1
 setenv serverip 192.168.1.100
