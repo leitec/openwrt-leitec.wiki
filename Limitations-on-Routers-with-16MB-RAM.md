@@ -1,0 +1,41 @@
+In Attitude Adjustment, 16MB of RAM turns out to be the bare minimum for a functioning system and leaves very little room for anything extra. While basic routing, IPv6 and wireless support are possible, the LuCI web interface and pretty much any large application (like OpenVPN) are definitely not possible. The system first slows down and then crashes as it runs out of RAM.
+
+### What to do if the system runs out of RAM
+
+In case the system runs out of RAM and whatever change that pushed it over the line is committed, odds are the system will run out of RAM again after a reboot. Booting into failsafe mode is a way to recover. You can telnet in and either reset settings (run "firstboot") or mount the jffs2 partition and remove the problematic setting. See [failsafe mode instructions](http://wiki.openwrt.org/doc/howto/generic.failsafe) on the OpenWRT wiki for more information.
+
+**Triggering failsafe mode:** On the routers supported by this fork, the reset or WPS buttons trigger failsafe mode in the beginning of the boot process. This is just a few seconds after the router powers up. Repeatedly pressing the button should do the trick if desperate. The power LED will rapidly flash once failsafe is activated.
+
+### Flashing new firmware
+
+Trying to flash a new firmware image while the system is running is likely to cause it to crash. There is so far no elegant way to handle this, but a workaround exists:
+
+1. Use `sysupgrade -b` to create an archive of your settings and transfer this to your PC
+2. Reboot into failsafe mode (see above)
+3. Telnet into the system
+4. Use `sysupgrade -n` to flash a new image, either via HTTP from your PC or using netcat (`nc`)
+5. Reboot and allow the system to come back up (solid power LED)
+6. Transfer settings back and use `sysupgrade -r` to apply.
+
+Netcat is a very easy way to do this. You can create a listen socket on the PC, and use the limited BusyBox `nc` on the router to connect and transfer the files. A full process looks something like this, provided the PC's IP address is 192.168.1.100 and the system's firewall allows inbound TCP port 1234:
+
+```
+(terminal 1) user@pc:~$ ssh root@OpenWRT
+(terminal 2) user@pc:~$ nc -l 1234 > settings.tar.gz
+......
+(terminal 1) root@OpenWRT:~# sysupgrade -b - | nc 192.168.1.100 1234
+(terminal 1) root@OpenWRT:~# reboot
+<trigger failsafe mode>
+......
+(terminal 1) user@pc:~$ telnet 192.168.1.1
+(terminal 2) user@pc:~$ nc -l 1234 < openwrt-ramips-rt288x-wrt110-squashfs-sysupgrade.bin
+(terminal 1) root@<none>:~# nc 192.168.1.100 1234 > /tmp/firmware.bin
+(terminal 1) root@<none>:~# sysupgrade -n -v /tmp/firmware.bin
+<wait for reboot>
+......
+(terminal 1) user@pc:~$ telnet 192.168.1.1
+(terminal 2) user@pc:~$ nc -l 1234 < settings.tar.gz
+(terminal 1) root@OpenWRT:~# nc 192.168.1.100 1234 | sysupgrade -r -
+```
+
+I've used this method many times with success.
