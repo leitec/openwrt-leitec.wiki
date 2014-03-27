@@ -1,3 +1,1 @@
-Welcome to the openwrt-ramips wiki!
-
-See pages for index.
+Please see "Pages" for the index.
