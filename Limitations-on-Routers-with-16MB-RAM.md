@@ -28,11 +28,24 @@ Netcat is a very easy way to do this. You can create a listen socket on the PC, 
 ......
 (terminal 1) user@pc:~$ telnet 192.168.1.1
 (terminal 2) user@pc:~$ nc -l 1234 < openwrt-ramips-rt288x-wrt110-squashfs-sysupgrade.bin
-(terminal 1) root@<none>:~# nc 192.168.1.100 1234 > /tmp/firmware.bin
+(terminal 1) root@(none):~# nc 192.168.1.100 1234 > /tmp/firmware.bin
 (terminal 2) user@pc:~$ nc -l 1234 < settings.tar.gz
 (terminal 1) root@(none):~# nc 192.168.1.100 1234 > /tmp/settings.tar.gz
 (terminal 1) root@(none):~# sysupgrade -v -f /tmp/settings.tar.gz /tmp/firmware.bin
-<wait for full startup>
+<wait for flash, reboot and full startup>
 ```
 
-I've used this method many times with success.
+I've used this method many times with success. It *should* also be possible to streamline slightly by mounting the JFFS2 while in failsafe, and I have used this a few times, too:
+
+```
+<reboot router into failsafe mode>
+(terminal 1) user@pc:~$ telnet 192.168.1.1
+(terminal 2) user@pc:~$ nc -l 1234 < openwrt-ramips-rt288x-wrt110-squashfs-sysupgrade.bin
+(terminal 1) root@(none):~# mount_root
+Switching to jffs2...
+(terminal 1) root@(none):~# nc 192.168.1.100 1234 > /tmp/firmware.bin
+(terminal 1) root@(none):~# sysupgrade -v /tmp/firmware.bin
+<wait for flash, reboot and full startup>
+```
+
+This is slightly easier due to only transferring one file in one direction, but I tend to use the first to have a backup copy in case something goes wrong.
