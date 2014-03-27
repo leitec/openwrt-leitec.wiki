@@ -13,9 +13,8 @@ Trying to flash a new firmware image while the system is running is likely to ca
 1. Use `sysupgrade -b` to create an archive of your settings and transfer this to your PC
 2. Reboot into failsafe mode (see above)
 3. Telnet into the system
-4. Use `sysupgrade -n` to flash a new image, either via HTTP from your PC or using netcat (`nc`)
+4. Use `sysupgrade` to flash a new image and settings archive, either via HTTP from your PC or using netcat (`nc`)
 5. Reboot and allow the system to come back up (solid power LED)
-6. Transfer settings back and use `sysupgrade -r` to apply.
 
 Netcat is a very easy way to do this. You can create a listen socket on the PC, and use the limited BusyBox `nc` on the router to connect and transfer the files. A full process looks something like this, provided the PC's IP address is 192.168.1.100 and the system's firewall allows inbound TCP port 1234:
 
@@ -30,12 +29,10 @@ Netcat is a very easy way to do this. You can create a listen socket on the PC, 
 (terminal 1) user@pc:~$ telnet 192.168.1.1
 (terminal 2) user@pc:~$ nc -l 1234 < openwrt-ramips-rt288x-wrt110-squashfs-sysupgrade.bin
 (terminal 1) root@<none>:~# nc 192.168.1.100 1234 > /tmp/firmware.bin
-(terminal 1) root@<none>:~# sysupgrade -n -v /tmp/firmware.bin
-<wait for reboot>
-......
-(terminal 1) user@pc:~$ telnet 192.168.1.1
-(terminal 2) user@pc:~$ nc -l 1234 < settings.tar.gz
-(terminal 1) root@OpenWRT:~# nc 192.168.1.100 1234 | sysupgrade -r -
+(terminal 2) user@pc:~$ nc -l 1234 < /tmp/settings.tar.gz
+(terminal 1) root@(none):~# nc 192.168.1.100 1234 > /tmp/settings.tar.gz
+(terminal 1) root@(none):~# sysupgrade -v -f /tmp/settings.tar.gz /tmp/firmware.bin
+<wait for full startup>
 ```
 
 I've used this method many times with success.
