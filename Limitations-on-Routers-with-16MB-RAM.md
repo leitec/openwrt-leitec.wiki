@@ -8,7 +8,7 @@ In case the system runs out of RAM and whatever change that pushed it over the l
 
 ### Flashing new firmware
 
-Trying to flash a new firmware image while the system is running is likely to cause it to crash. There is so far no elegant way to handle this, but a workaround exists:
+Trying to flash a new firmware image while the system is running is likely to cause it to crash. Just copying the image into `/tmp` is enough to run out of RAM, before `sysupgrade` even comes into play. There is so far no elegant way to handle this, but a workaround exists:
 
 1. Use `sysupgrade -b` to create an archive of your settings and transfer this to your PC
 2. Reboot into failsafe mode (see above)
