@@ -20,13 +20,12 @@ Fortunately, all of the hardware on the WRT160Nv2 is supported by OpenWRT 12.09.
 The flash is apparently mapped at `0xBF000000`. It is mapped at other addresses, but u-Boot won't do erase or write unless the `0xBF000000` base is used.
 
 ```
-0x000000 - 0x040000 uBoot
+0x000000 - 0x040000 Bootloader
     0x33990 u-Boot environment
     0x3EA00 ASCII defaults (WPS PIN, MAC address)
     0x3FE00 RT2872 EEPROM data
 
-0x040000 - 0x3f0000 Bootloader
-0x130000 - 0x390000 Kernel
+0x040000 - 0x3f0000 Kernel
     0xE2464 Rootfs
-0x3F0000 - 0x400000 nvram
+0x3f0000 - 0x400000 nvram
 ```
