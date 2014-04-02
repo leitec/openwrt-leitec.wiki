@@ -1,1 +1,3 @@
 Please see "Pages" for the index.
+
+If you are wondering, "why fork instead of contributing?," it boils down to the fact that this is based on Attitude Adjustment, the stable release, and not the current development tree. This is mostly because the development tree is now using Linux Device Tree, and (likely) as a result some of the hardware doesn't work. My goal is to fix that if possible and contribute support for these old models to the main tree. But in the meantime, since there is no alternative firmware for these boards it makes sense to provide this fork of a stable release.
