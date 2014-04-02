@@ -17,7 +17,7 @@ Fortunately, all of the hardware on the WRT160Nv2 is supported by OpenWRT 12.09.
 
 ### Factory firmware flash map
 
-The flash is apparently mapped at `0xBF000000`. It is mapped at other addresses, but u-Boot won't do erase or write unless the `0xBF000000` base is used.
+The flash is apparently mapped at `0xBF000000`. It is mapped at other addresses, but u-Boot won't do erase or write unless the `0xBF000000` base is used. As with the other routers, make sure to not unprotect, erase or otherwise touch the u-Boot partition from `0xBF000000-0xBF040000` to avoid bricking the device.
 
 ```
 0x000000 - 0x040000 Bootloader
@@ -29,3 +29,7 @@ The flash is apparently mapped at `0xBF000000`. It is mapped at other addresses,
     0xE2464 Rootfs
 0x3f0000 - 0x400000 nvram
 ```
+
+### Firmware notes
+
+Compared with the Gemtek-based routers supported by this fork, the WRT160Nv2 has a smaller u-Boot partition but makes up for it with the 64k nvram partition at the end. u-Boot actually seems to reference it and verifies the checksum, so we can't erase it like on the WRT100/110 and AR725W. But again, since the u-Boot partition is 64k smaller, the total amount of usable space is the same.
