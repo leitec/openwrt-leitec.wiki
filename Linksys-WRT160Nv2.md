@@ -21,7 +21,7 @@ The flash is apparently mapped at `0xBF000000`. It is mapped at other addresses,
 
 ```
 0x000000 - 0x040000 Bootloader
-    0x33990 u-Boot environment
+    0x33990 u-Boot default environment
     0x3EA00 ASCII defaults (WPS PIN, MAC address)
     0x3FE00 RT2872 EEPROM data
 
