@@ -42,4 +42,4 @@ This is not necessary for sysupgrade images, since there both the uImage and TRX
 
 ### Serial console
 
-Unlike some other boards, u-Boot on the WRT160Nv2 doesn't show you an option to drop to a command line prompt. Fortunately, if you hit "4" while it is prompting you to hit escape, it will drop to a prompt.
+Unlike some other boards, u-Boot on the WRT160Nv2 doesn't show you an option to drop to a command line prompt. Fortunately, if you hit "4" while it is prompting you, `Press Ctrl-C or ESC key to stop boot run`, it will drop to a prompt.
