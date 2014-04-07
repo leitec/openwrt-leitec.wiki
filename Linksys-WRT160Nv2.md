@@ -33,3 +33,9 @@ The flash is apparently mapped at `0xBF000000`. It is mapped at other addresses,
 ### Firmware notes
 
 Compared with the Gemtek-based routers supported by this fork, the WRT160Nv2 has a smaller u-Boot partition but makes up for it with the 64k nvram partition at the end. u-Boot actually seems to reference it and verifies the checksum, so we can't erase it like on the WRT100/110 and AR725W. But again, since the u-Boot partition is 64k smaller, the total amount of usable space is the same.
+
+The system uses a wacky combination of an uImage and TRX image. u-Boot is actually modified to start looking for the actual data in the uImage after the TRX header ends. I'm not sure what the goal was, but I do know the web firmware flash does read the TRX header to find the length of the image. Thus, it is necessary to accurately put both headers in place for the image to work with the factory firmware, and both must indicate the full length including the rootfs data.
+
+This causes a problem after the JFFS2 partition is formatted in OpenWRT, since the last few bytes that were in the uImage get overwritten. I had to add a function to `mtd` that runs on firstboot that modifies the header and recalculates the uImage CRC using only the kernel partition data.
+
+This is not necessary for sysupgrade images, since there both the uImage and TRX just include the kernel. As with the other boards supported here, sysupgrade is the only way to flash larger images.
