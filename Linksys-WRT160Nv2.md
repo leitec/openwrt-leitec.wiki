@@ -39,3 +39,7 @@ The system uses a wacky combination of an uImage and TRX image. u-Boot is actual
 This causes a problem after the JFFS2 partition is formatted in OpenWRT, since the last few bytes that were in the uImage get overwritten. I had to add a function to `mtd` that runs on firstboot that modifies the header and recalculates the uImage CRC using only the kernel partition data.
 
 This is not necessary for sysupgrade images, since there both the uImage and TRX just include the kernel. The TRX is made first, and then the uImage is made from that. As with the other boards supported here, sysupgrade is the only way to flash larger images.
+
+### Serial console
+
+Unlike some other boards, u-Boot on the WRT160Nv2 doesn't show you an option to drop to a command line prompt. Fortunately, if you hit "4" while it is prompting you to hit escape, it will drop to a prompt.
