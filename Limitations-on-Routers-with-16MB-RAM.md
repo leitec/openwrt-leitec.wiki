@@ -50,4 +50,4 @@ Switching to jffs2...
 
 This is slightly easier due to only transferring one file in one direction, but I tend to use the first to have a backup copy in case something goes wrong.
 
-However, it seems I only ran into this problem because I was copying the image to the router and then flashing, rather than downloading the image via HTTP. When I do that, I am able to flash with the running router without any further tricks. YMMV. I would advise to do the safest method possible, because a lot of these routers can't be recovered without hooking up a serial console.
+However, it seems I only ran into this problem because I was copying the image to the router and then flashing, rather than downloading the image via HTTP (from a machine on your LAN, not from the Internet). When I do that, I am able to flash with the running router without any further tricks. YMMV. I would advise to do the safest method possible, because a lot of these routers can't be recovered without hooking up a serial console.
