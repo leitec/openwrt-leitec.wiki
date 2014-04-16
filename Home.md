@@ -1,5 +1,7 @@
 Please see "Pages" for the index.
 
+Binaries are available under ["releases."](https://github.com/leitec/openwrt-leitec/releases)
+
 **Important:** This is not an official part of the OpenWRT project. Please submit bug reports to this project's issue tracker, not OpenWRT's. Thanks.
 
 If you are wondering, "why fork instead of contributing?," it boils down to the fact that this is based on Attitude Adjustment, the stable release, and not the current development tree. This is mostly because I could not initially get the trunk to work in RT2880. Trunk is now compatible, but I have not yet submitted support for any of the supported routers. In the meantime, since there is no alternative firmware for these boards it makes sense to provide this fork of a stable release.
