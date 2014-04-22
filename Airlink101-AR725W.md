@@ -2,6 +2,8 @@ The Airlink101 AR725W is a 802.11n router from about 2008. It notably supports t
 
 ### OpenWRT status
 
+**Note:** As of [r40549](https://dev.openwrt.org/changeset/40549/) the AR725W is supported by mainline OpenWRT.
+
 This fork is stable and almost fully functional on the AR725W. The hardware components are well-supported in Attitude Adjustment.
 
 ### Tech Specs
