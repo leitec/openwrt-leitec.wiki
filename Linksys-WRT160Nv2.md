@@ -1,8 +1,10 @@
-The Linksys WRT160Nv2 is a previously-unsupported RT2880-based router sandwiched between the Broadcom-based (and well-supported) v1 and v3 editions. It was apparently the subject of much heartache a few years ago, when it was newer, as none of the alternative firmwares supported it. The factory firmware is similarly bad to other RT2880 routers, and has known security problems.
+The Linksys WRT160Nv2 is a previously-unsupported RT2880-based router sandwiched between the Broadcom-based (and well-supported) v1 and v3 editions. It was apparently the subject of much heartache a few years ago, when it was newer, as none of the alternative firmwares supported it. The factory firmware is about as bad as that of other RT2880 routers, and has known security problems.
 
 ### OpenWRT status
 
 Fortunately, all of the hardware on the WRT160Nv2 is supported by OpenWRT 12.09. This fork supports the router, with the usual limitations for boards with only 16MB RAM. After some initial problems, it is now possible to flash OpenWRT-leitec from the factory firmware web interface.
+
+Occasionally, the switch will stop functioning if certain gigabit Ethernet devices are hooked up. I am not yet sure what the problem is, but this does not happen on the factory firmware as far as I can tell. It should work with another switch plugged into one of the ports.
 
 ### Tech Specs
 
