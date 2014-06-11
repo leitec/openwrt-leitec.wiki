@@ -1,5 +1,7 @@
 In Attitude Adjustment, 16MB of RAM turns out to be the bare minimum for a functioning system and leaves very little room for anything extra. While basic routing, IPv6 and wireless support are possible, the LuCI web interface and pretty much any large application (like OpenVPN) are definitely not possible. The system first slows down and then crashes as it runs out of RAM.
 
+**Important:** As of mid-June, a simple set of improvements backported from the main OpenWRT trunk allow changing the squashfs block size. Using a smaller block size gives the system a bit more room to breathe under low-memory situations and has made quite a difference. On a WRT100, I was able to run IPv6 and OpenVPN simultaneously with WiFi enabled without running out of RAM. LuCI is still not possible, though.
+
 ### What to do if the system runs out of RAM
 
 In case the system runs out of RAM and whatever change that pushed it over the line is committed, odds are the system will run out of RAM again after a reboot. Booting into failsafe mode is a way to recover. You can telnet in and either reset settings (run "firstboot") or mount the jffs2 partition and remove the problematic setting. See [failsafe mode instructions](http://wiki.openwrt.org/doc/howto/generic.failsafe) on the OpenWRT wiki for more information.
