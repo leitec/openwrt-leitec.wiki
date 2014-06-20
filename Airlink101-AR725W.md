@@ -1,8 +1,8 @@
 The Airlink101 AR725W is a 802.11n router from about 2008. It notably supports the 5.8GHz band on channels that do not require DFS.
 
-### OpenWRT status
+### OpenWrt status
 
-**Note:** As of [r40549](https://dev.openwrt.org/changeset/40549/) the AR725W is supported by mainline OpenWRT.
+**Note:** As of [r40549](https://dev.openwrt.org/changeset/40549/) the AR725W is supported by mainline OpenWrt.
 
 This fork is stable and almost fully functional on the AR725W. The hardware components are well-supported in Attitude Adjustment.
 
@@ -46,7 +46,7 @@ The `NVRAM_FACTORY` partition is a bit of a mystery. There is little there and i
 
 Both the web and TFTP interfaces require an image with a 32-byte Gemtek header.
 
-**OpenWRT:** The OpenWRT port uses only the `kernel` and `rootfs` partitions to allow for more room. The kernel fits into the same sized partition (896k), although this should be easily changed. The system automatically creates a subpartition `rootfs_data` as is standard with OpenWRT. This contains the JFFS2 read-write overlay. This stretches from the first aligned block after the squashfs v4 `rootfs` to the end of the flash. There is an additional defined partition `firmware` that is the entire space from `kernel` to the end, for easy firmware upgrades via `sysupgrade`.
+**OpenWrt:** The OpenWrt port uses only the `kernel` and `rootfs` partitions to allow for more room. The kernel fits into the same sized partition (896k), although this should be easily changed. The system automatically creates a subpartition `rootfs_data` as is standard with OpenWrt. This contains the JFFS2 read-write overlay. This stretches from the first aligned block after the squashfs v4 `rootfs` to the end of the flash. There is an additional defined partition `firmware` that is the entire space from `kernel` to the end, for easy firmware upgrades via `sysupgrade`.
 
 The current trunk version does away with the distinction between ``kernel`` and ``rootfs`` entirely and uses a single `firmware` partition. The system automatically find the squashfs root.
 
@@ -76,4 +76,4 @@ erase bc450000 bc7fffff
 cp.b 8a800000 bc450000 $(filesize)
 bootm
 ```
-The last line boots into the newly flashed image. If this is the factory firmware, it'll recreate the NVRAM partition. If this is OpenWRT, it'll format the JFFS2 space.
+The last line boots into the newly flashed image. If this is the factory firmware, it'll recreate the NVRAM partition. If this is OpenWrt, it'll format the JFFS2 space.
