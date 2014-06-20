@@ -1,8 +1,8 @@
 The Linksys WRT160Nv2 is a previously-unsupported RT2880-based router sandwiched between the Broadcom-based (and well-supported) v1 and v3 editions. It was apparently the subject of much heartache a few years ago, when it was newer, as none of the alternative firmwares supported it. The factory firmware is about as bad as that of other RT2880 routers, and has known security problems.
 
-### OpenWRT status
+### OpenWrt status
 
-Fortunately, all of the hardware on the WRT160Nv2 is supported by OpenWRT 12.09. This fork supports the router, with the usual limitations for boards with only 16MB RAM. After some initial problems, it is now possible to flash OpenWRT-leitec from the factory firmware web interface.
+Fortunately, all of the hardware on the WRT160Nv2 is supported by OpenWrt 12.09. This fork supports the router, with the usual limitations for boards with only 16MB RAM. After some initial problems, it is now possible to flash OpenWrt-leitec from the factory firmware web interface.
 
 Occasionally, the switch will stop functioning if certain gigabit Ethernet devices are hooked up. I am not yet sure what the problem is, but this does not happen on the factory firmware as far as I can tell. It should work with another switch plugged into one of the ports.
 
@@ -38,7 +38,7 @@ Compared with the Gemtek-based routers supported by this fork, the WRT160Nv2 has
 
 The system uses a wacky combination of an uImage and TRX image. u-Boot is actually modified to start looking for the actual data in the uImage after the TRX header ends. I'm not sure what the goal was, but I do know the web firmware flash does read the TRX header to find the length of the image. Thus, it is necessary to accurately put both headers in place for the image to work with the factory firmware, and both must indicate the full length including the rootfs data.
 
-This causes a problem after the JFFS2 partition is formatted in OpenWRT, since the last few bytes that were in the uImage get overwritten. I had to add a function to `mtd` that runs on firstboot that modifies the header and recalculates the uImage CRC using only the kernel partition data.
+This causes a problem after the JFFS2 partition is formatted in OpenWrt, since the last few bytes that were in the uImage get overwritten. I had to add a function to `mtd` that runs on firstboot that modifies the header and recalculates the uImage CRC using only the kernel partition data.
 
 This is not necessary for sysupgrade images, since there both the uImage and TRX just include the kernel. The TRX is made first, and then the uImage is made from that. As with the other boards supported here, sysupgrade is the only way to flash larger images.
 
