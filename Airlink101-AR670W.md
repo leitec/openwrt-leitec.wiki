@@ -23,7 +23,7 @@ Support in the trunk and Barrier Breaker releases is possible, but due to some o
 
 For some reason, the designers decided to make u-Boot load the kernel image directly rather than using an uImage. It actually looks like there is a static uImage compiled in, and it just fudges it while booting. The main problem with this is that we don't have a very good way to make sure `sysupgrade` is dealing with a good image. I made it just check for an LZMA header, which is better than nothing.
 
-This, by the way, is also why support in trunk is tricky, because the `mtd` split code used to determine the `rootfs` partition boundaries fails without a way to determine where the compressed kernel image ends.
+This, by the way, is also why support in trunk is tricky, because the `mtd` split code used to determine the `rootfs` partition boundaries fails without a way to determine where the compressed kernel image ends. We thus have to use static partitions as in this version of OpenWrt.
 
 ### u-Boot
 
