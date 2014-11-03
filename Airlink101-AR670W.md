@@ -4,7 +4,7 @@ The Airlink101 AR670W is a 802.11n router.
 
 This fork is stable and fully functional on the AR670W. The hardware components are well-supported in Attitude Adjustment.
 
-Support in the trunk and Barrier Breaker releases is possible, but due to some odd design choices it is not so easy to integrate cleanly. I have thus not yet contributed any patches for it.
+As of [r43153](https://dev.openwrt.org/changeset/43153) this model is supported in the upstream OpenWrt trunk, and will thus be a part of the upcoming Chaos Calmer release.
 
 ### Tech Specs
 
