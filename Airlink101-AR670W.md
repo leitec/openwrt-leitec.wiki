@@ -23,7 +23,7 @@ This fork is stable and fully functional on the AR670W. The hardware components 
 
 For some reason, the designers decided to make u-Boot load the kernel image directly rather than using an uImage. It actually looks like there is a static uImage compiled in, and it just fudges it while booting. The main problem with this is that we don't have a very good way to make sure `sysupgrade` is dealing with a good image. I made it just check for an LZMA header, which is better than nothing.
 
-This, by the way, is also why support in trunk is tricky, because the `mtd` split code used to determine the `rootfs` partition boundaries fails without a way to determine where the compressed kernel image ends. We thus have to use static partitions as in this version of OpenWrt.
+This, by the way, is also why support in trunk was tricky. The `mtd` split code used to determine the `rootfs` partition boundaries fails without a way to determine where the compressed kernel image ends. We enabled an existing LZMA `mtdsplit` parser that checks for a valid LZMA header on boot, and looks for the `rootfs` at the beginning of an erase block. This allows a dynamic partition layout, although slightly less space-efficient than boards with an uImage header; up to 64k is wasted aligning to an erase block.
 
 ### u-Boot
 
