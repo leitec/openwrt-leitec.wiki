@@ -2,6 +2,4 @@ Please see "Pages" for the index.
 
 **Important:** This is not an official part of the OpenWrt project. Please submit bug reports to this project's issue tracker, not OpenWrt's. Thanks.
 
-If you are wondering, "why fork instead of contributing?," it boils down to the fact that this is based on Attitude Adjustment, the stable release, and not the current development tree. This is mostly because I could not initially get the trunk to work on RT2880. I have contributed: trunk is now compatible, and the AR725W is now supported upstream.
-
-The situation is a bit different for the other routers supported here, the three Linksys models. While trunk can technically now run on all of them (i.e. boots, has driver support), they run out of RAM doing even basic routing and wireless. Therefore, it makes sense to continue to provide this fork of 12.09, which can still wring basic functionality out of 16MB RAM.
+This fork currently exists because Attitude Adjustment is the last release that can provide basic routing functions on RT2880 boards with only 16MB. Those would be the WRT100, WRT110 and WRT160N v2. For the AR670W and AR725W I recommend going with the upstream trunk release or Barrier Breaker (in the case of the AR725W).
