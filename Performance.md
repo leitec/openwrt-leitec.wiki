@@ -11,3 +11,9 @@ An iperf/jperf benchmark (see the [OpenWrt wiki](http://wiki.openwrt.org/inbox/b
 Factory firmware | OpenWrt-leitec AA r42647 | OpenWrt BB r42625 | CC r43586  | CC r43591
 ---------------- | ------------------------ | ------------------| -----------| ----------
 90Mbit/sec       | 64Mbit/sec               | 45Mbit/sec        | 40Mbit/sec | 46Mbit/sec
+
+Much to my surprise, the older code in Attitude Adjustment is actually faster. This is despite the many improvements in OpenWrt since AA. Still, this is 26Mbit/sec slower than the factory FW, which is remarkably close to wire speed.
+
+The addition of nf_conntrack_rtcache in Chaos Calmer r43587 provided a 6MBit/sec boost, but it isn't enough to counteract the general slowdown since both Attitude Adjustment (kernel 3.3) and Barrier Breaker (kernel 3.10).
+
+The test setup consisted of my desktop, an older AMD Opteron X2 Linux machine, and my laptop, a 2007 MacBook Pro (I'm a bit behind the times). The laptop's Gigabit Ethernet port went to one of the LAN ports on the router, and the WAN port went to a Gigabit NIC on the Linux machine. The Mac was the iperf client, and the Linux machine the server. Both of these machines should easily saturate the router, as the factory firmware test result showed.
