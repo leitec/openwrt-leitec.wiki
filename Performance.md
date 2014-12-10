@@ -4,7 +4,7 @@ OpenWrt long ago moved away from using factory drivers to using in-tree Linux im
 
 There is a very important caveat from the user's perspective, though. Router chipset manufacturers build in special accelerators into their chips and drivers. These are almost always proprietary and not documented, and so OpenWrt's drivers can't take advantage of them. So, while the factory firmware may use hardware NAT or some sort of accelerated software NAT, OpenWrt is using the Linux kernel's NAT implementation directly. This translates to slower _peak_ routing performance.
 
-**This will only affect users whose Internet connections are fairly fast relative to the 100mbit Ethernet found in these models.** If your connection speed is below the benchmark numbers here you will have no slowdown switching to OpenWrt-leitec or mainline OpenWrt.
+**This will only affect users whose Internet connections are fairly fast relative to the 100Mbit Ethernet found in these models.** If your connection speed is below the benchmark numbers here you will have no slowdown switching to OpenWrt-leitec or mainline OpenWrt.
 
 An iperf/jperf benchmark (see the [OpenWrt wiki](http://wiki.openwrt.org/inbox/benchmark.nat)) revealed some fairly large differences:
 
