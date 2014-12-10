@@ -8,6 +8,6 @@ There is a very important caveat from the user's perspective, though. Router chi
 
 An iperf/jperf benchmark (see the [OpenWrt wiki](http://wiki.openwrt.org/inbox/benchmark.nat)) revealed some fairly large differences:
 
-Factory firmware | OpenWrt-leitec AA r42647 | OpenWrt BB r42625 | CC r43586 | CC r43591
----------------------------------------------------------------------------------------
+Factory firmware | OpenWrt-leitec AA r42647 | OpenWrt BB r42625 | CC r43586  | CC r43591
+---------------- | ------------------------ | ------------------| -----------| ----------
 90Mbit/sec       | 64Mbit/sec               | 45Mbit/sec        | 40Mbit/sec | 46Mbit/sec
