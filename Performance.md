@@ -6,7 +6,7 @@ There is a very important caveat from the user's perspective, though. Router chi
 
 **This will only affect users whose Internet connections are fairly fast relative to the 100Mbit Ethernet found in these models.** If your connection speed is below the benchmark numbers here you will have no slowdown switching to OpenWrt-leitec or mainline OpenWrt.
 
-An iperf/jperf benchmark (see the [OpenWrt wiki](http://wiki.openwrt.org/inbox/benchmark.nat)) revealed some fairly large differences:
+An iperf/jperf benchmark (see the [OpenWrt wiki](http://wiki.openwrt.org/inbox/benchmark.nat)) through an AR725W revealed some fairly large differences:
 
 Factory firmware | OpenWrt-leitec AA r42647 | OpenWrt BB r42625 | CC r43586  | CC r43591
 ---------------- | ------------------------ | ------------------| -----------| ----------
