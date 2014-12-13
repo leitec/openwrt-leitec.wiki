@@ -1,6 +1,6 @@
 In Attitude Adjustment, 16MB of RAM turns out to be the bare minimum for a functioning system and leaves very little room for anything extra. While basic routing, IPv6 and wireless support are possible, the LuCI web interface and pretty much any large application (like OpenVPN) are definitely not possible. The system first slows down and then crashes as it runs out of RAM.
 
-**Important:** As of mid-June '14, a simple set of improvements backported from the main OpenWRT trunk allow changing the squashfs block size. Using a smaller block size gives the system a bit more room to breathe under low-memory situations and has made quite a difference. On a WRT100, I was able to run IPv6 and OpenVPN simultaneously with WiFi enabled without running out of RAM. LuCI is still not possible, though.
+**Important:** As of mid-June '14, a simple set of improvements backported from the main OpenWrt trunk allow changing the squashfs block size. Using a smaller block size gives the system a bit more room to breathe under low-memory situations and has made quite a difference. On a WRT100, I was able to run IPv6 and OpenVPN simultaneously with WiFi enabled without running out of RAM. LuCI is still not possible, though.
 
 ### What to do if the system runs out of RAM
 
@@ -10,7 +10,11 @@ In case the system runs out of RAM and whatever change that pushed it over the l
 
 ### Flashing new firmware
 
-Trying to flash a new firmware image while the system is running is likely to cause it to crash. Just copying the image into `/tmp` is enough to run out of RAM, before `sysupgrade` even comes into play. There is so far no elegant way to handle this, but a workaround exists:
+Trying to flash a new firmware image while the system is running is likely to cause it to crash. Just copying the image into `/tmp` is enough to run out of RAM, before `sysupgrade` even comes into play. The easiest way around this is to set up an HTTP server on a machine on your LAN (and it must be on the LAN, not on the Internet) and use `sysupgrade`'s built-in HTTP download. This is sort of backwards from the factory firmware upgrade experience, but it works well.
+
+Something like `sysupgrade -v http://192.168.1.100/` does the job (replacing the IP and filename with your values, of course). I use [darkhttpd](https://unix4lyfe.org/darkhttpd/openwrt-ramips-rt288x-wrt110-squashfs-sysupgrade.bin) to quickly create an HTTP server for this.
+
+There's also an elaborate way to do this without HTTP by booting into failsafe mode:
 
 1. Use `sysupgrade -b` to create an archive of your settings and transfer this to your PC
 2. Reboot into failsafe mode (see above)
@@ -51,5 +55,3 @@ Switching to jffs2...
 ```
 
 This is slightly easier due to only transferring one file in one direction, but I tend to use the first to have a backup copy in case something goes wrong.
-
-However, it seems I only ran into this problem because I was copying the image to the router and then flashing, rather than downloading the image via HTTP (from a machine on your LAN, not from the Internet). When I do that, I am able to flash with the running router without any further tricks. YMMV. I would advise to do the safest method possible, because a lot of these routers can't be recovered without hooking up a serial console.
