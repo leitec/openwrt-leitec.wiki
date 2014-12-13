@@ -12,7 +12,7 @@ In case the system runs out of RAM and whatever change that pushed it over the l
 
 Trying to flash a new firmware image while the system is running is likely to cause it to crash. Just copying the image into `/tmp` is enough to run out of RAM, before `sysupgrade` even comes into play. The easiest way around this is to set up an HTTP server on a machine on your LAN (and it must be on the LAN, not on the Internet) and use `sysupgrade`'s built-in HTTP download. This is sort of backwards from the factory firmware upgrade experience, but it works well.
 
-Something like `sysupgrade -v http://192.168.1.100/` does the job (replacing the IP and filename with your values, of course). I use [darkhttpd](https://unix4lyfe.org/darkhttpd/openwrt-ramips-rt288x-wrt110-squashfs-sysupgrade.bin) to quickly create an HTTP server for this.
+Something like `sysupgrade -v http://192.168.1.100/openwrt-ramips-rt288x-wrt110-squashfs-sysupgrade.bin` does the job (replacing the IP and filename with your values, of course). I use [darkhttpd](https://unix4lyfe.org/darkhttpd/openwrt-ramips-rt288x-wrt110-squashfs-sysupgrade.bin) to quickly create an HTTP server for this.
 
 There's also an elaborate way to do this without HTTP by booting into failsafe mode:
 
