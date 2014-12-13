@@ -4,7 +4,11 @@ The Linksys WRT160Nv2 is a previously-unsupported RT2880-based router sandwiched
 
 Fortunately, all of the hardware on the WRT160Nv2 is supported by OpenWrt 12.09. This fork supports the router, with the usual limitations for boards with only 16MB RAM. After some initial problems, it is now possible to flash OpenWrt-leitec from the factory firmware web interface.
 
-Occasionally, the switch will stop functioning if certain gigabit Ethernet devices are hooked up. I am not yet sure what the problem is, but this does not happen on the factory firmware as far as I can tell. It should work with another switch plugged into one of the ports.
+**IMPORTANT:** Occasionally, the switch will stop functioning if certain gigabit Ethernet devices are hooked up. I've found this to be the case with Realtek NICs (ironic, given the switch is a Realtek). This could mean you will not be able to access the router after flashing, since the initial steps have to be done via telnet and SSH while plugged in to the router.
+
+If this is the case, there are two options: 1. find/borrow a compatible computer/NIC for the initial setup steps, then use WiFi in the future, or 2. hook up up a 100Mbit switch between the computer and the router.
+
+This does not happen on the factory firmware (with its binary-only driver for the switch), it seems, but does happen in u-Boot, suggesting it's not a problem with OpenWrt's driver but perhaps a hardware bug. It might be just a register setting or two, but with no documentation it's hard to determine. I spent a few hours trying to fix it to no avail.
 
 ### Tech Specs
 
