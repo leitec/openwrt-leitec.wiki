@@ -4,7 +4,7 @@ In Attitude Adjustment, 16MB of RAM turns out to be the bare minimum for a funct
 
 ### What to do if the system runs out of RAM
 
-In case the system runs out of RAM and whatever change that pushed it over the line is committed, odds are the system will run out of RAM again after a reboot. Booting into failsafe mode is a way to recover. You can telnet in and either reset settings (run "firstboot") or mount the jffs2 partition and remove the problematic setting. See [failsafe mode instructions](http://wiki.openwrt.org/doc/howto/generic.failsafe) on the OpenWRT wiki for more information.
+In case the system runs out of RAM and whatever change that pushed it over the line is committed, odds are the system will run out of RAM again after a reboot. Booting into failsafe mode is a way to recover. You can telnet in and either reset settings (run "firstboot") or mount the jffs2 partition and remove the problematic setting. See [failsafe mode instructions](http://wiki.openwrt.org/doc/howto/generic.failsafe) on the OpenWrt wiki for more information.
 
 **Triggering failsafe mode:** On the routers supported by this fork, the reset or WPS buttons trigger failsafe mode in the beginning of the boot process. This is just a few seconds after the router powers up. Repeatedly pressing the button should do the trick if desperate. The power LED will rapidly flash once failsafe is activated.
 
