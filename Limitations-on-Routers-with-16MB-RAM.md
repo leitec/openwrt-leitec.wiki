@@ -25,11 +25,11 @@ There's also an elaborate way to do this without HTTP by booting into failsafe m
 Netcat is a very easy way to do this. You can create a listen socket on the PC, and use the limited BusyBox `nc` on the router to connect and transfer the files. A full process looks something like this, provided the PC's IP address is 192.168.1.100 and the system's firewall allows inbound TCP port 1234:
 
 ```
-(terminal 1) user@pc:~$ ssh root@OpenWRT
+(terminal 1) user@pc:~$ ssh root@OpenWrt
 (terminal 2) user@pc:~$ nc -l 1234 > settings.tar.gz
 ......
-(terminal 1) root@OpenWRT:~# sysupgrade -b - | nc 192.168.1.100 1234
-(terminal 1) root@OpenWRT:~# reboot
+(terminal 1) root@OpenWrt:~# sysupgrade -b - | nc 192.168.1.100 1234
+(terminal 1) root@OpenWrt:~# reboot
 <trigger failsafe mode>
 ......
 (terminal 1) user@pc:~$ telnet 192.168.1.1
