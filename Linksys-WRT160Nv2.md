@@ -8,7 +8,7 @@ Fortunately, all of the hardware on the WRT160Nv2 is supported by OpenWrt 12.09.
 
 If this is the case, there are two options: 1. find/borrow a compatible computer/NIC for the initial setup steps, and use WiFi from then on, or 2. hook up up a 100Mbit switch between the computer and the router.
 
-This does not happen on the factory firmware (with its binary-only driver for the switch), it seems, but does happen in u-Boot, suggesting it's not a problem with OpenWrt's driver but perhaps a hardware bug. It might be just a register setting or two, but with no documentation it's hard to determine. I spent a few hours trying to fix it to no avail.
+This does not happen on the factory firmware (with its binary-only driver for the switch), it seems, but does happen in u-Boot, suggesting it's not a problem with OpenWrt's driver but perhaps a hardware bug. I spent a few hours trying to fix it to no avail.
 
 ### Tech Specs
 
