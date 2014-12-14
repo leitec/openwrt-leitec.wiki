@@ -7,3 +7,5 @@ This fork currently exists because Attitude Adjustment is the last release that 
 **Note:** Jakob Murko has created a nice introduction for newbies on his blog, available at [jakko.me](https://jakko.me/setting-up-openwrt-on-a-wrt110-and-other-ralink-based-routers/). This goes over the compilation steps and installation. He also has some binaries up for those who don't want to compile, although I warn I can't personally guarantee anything he provides.
 
 Please see also the [First Login](http://wiki.openwrt.org/doc/howto/firstlogin) page on the OpenWrt wiki. This explains some additional early steps not covered in Jakob's guide.
+
+There is also the OpenWrt [buildroot usage guide](http://wiki.openwrt.org/doc/howto/build).
