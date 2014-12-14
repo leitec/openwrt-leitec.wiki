@@ -1,6 +1,6 @@
 Building on OS X requires installing several packages via MacPorts (or Homebrew, coming later), and creating a disk image to contain the source tree. The latter is required due to the fact that the default OS X filesystem is not case-sensitive.
 
-These instructions are based on [http://www.doodle3d.com/help/building-open-wrt-os-x](http://www.doodle3d.com/help/building-open-wrt-os-x) and [http://www.acme-dot.com/building-openwrt-14-07-barrier-breaker-on-ubuntu-and-os-x/](http://www.acme-dot.com/building-openwrt-14-07-barrier-breaker-on-ubuntu-and-os-x/) and were tested on Mountain Lion only.
+These instructions are based on [http://www.doodle3d.com/help/building-open-wrt-os-x](http://www.doodle3d.com/help/building-open-wrt-os-x) and [http://www.acme-dot.com/building-openwrt-14-07-barrier-breaker-on-ubuntu-and-os-x/](http://www.acme-dot.com/building-openwrt-14-07-barrier-breaker-on-ubuntu-and-os-x/) and were tested on Mountain Lion and Yosemite.
 
 Step zero, if you will, is installing XCode and its command-line tools, if you haven't yet.
 
