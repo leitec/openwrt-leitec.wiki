@@ -14,7 +14,7 @@ $ open ~/OpenWrt.sparsebundle
 Then, install the required packages via MacPorts:
 
 ```
-$ sudo port install coreutils e2fsprogs ossp-uuid asciidoc binutils bzip2 fastjar flex getopt gtk2 intltool jikes zlib openssl p5-extutils-makemaker python26 rsync ruby sdcc unzip gettext libxslt bison gawk autoconf wget gmake ncurses findutils
+$ sudo port install coreutils e2fsprogs ossp-uuid asciidoc bzip2 fastjar flex getopt gtk2 intltool jikes zlib openssl p5-extutils-makemaker python26 rsync ruby sdcc unzip gettext libxslt bison gawk autoconf wget gmake ncurses findutils
 ````
 
 This may take a while. When done, you can clone the Git repository:
