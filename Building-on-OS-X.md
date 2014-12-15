@@ -39,7 +39,7 @@ Change `-j2` to `-j4` or whatever matches how many cores your machine has. The i
 I was able to build on Mountain Lion using the following packages, based on the guide linked above:
 
 ```
-brew install coreutils e2fsprogs ossp-uuid asciidoc fastjar gnu-getopt intltool openssl subversion sdcc gawk wget findutils xz
+brew install coreutils e2fsprogs ossp-uuid asciidoc fastjar gnu-getopt gnu-tar intltool openssl subversion sdcc gawk wget findutils xz
 ```
 
 Not all of these may be necessary for the base system (java stuff, for example). Unlike with MacPorts, the gnu-getopt package doesn't install itself as just `getopt`, so you will have to make a link yourself. From the OpenWrt root, you can do:
