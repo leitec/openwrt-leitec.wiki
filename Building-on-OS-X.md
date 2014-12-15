@@ -46,9 +46,9 @@ Not all of these may be necessary for the base system (java stuff, for example).
 
 ```
 $ mkdir -p staging_dir/host/bin
-$ ln -s /usr/local/Cellar/gnu-getopt/1.1.5/bin/getopt staging_dir/host/bin/getopt
+$ ln -s /usr/local/opt/gnu-getopt/bin/getopt staging_dir/host/bin/getopt
 ```
 
-replacing `1.1.5` for whatever the current version of gnu-getopt is. Note you will have to repeat this if you ever run `make dirclean` or another operation that empties `staging_dir/host`.
+Note you will have to repeat this if you ever run `make dirclean` or another operation that empties `staging_dir/host`.
 
 From here on, the standard instructions apply.
