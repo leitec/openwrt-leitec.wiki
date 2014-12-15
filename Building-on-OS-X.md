@@ -2,7 +2,7 @@ Building on OS X requires installing several packages via MacPorts (or Homebrew,
 
 These instructions are based on [http://www.doodle3d.com/help/building-open-wrt-os-x](http://www.doodle3d.com/help/building-open-wrt-os-x) and [http://www.acme-dot.com/building-openwrt-14-07-barrier-breaker-on-ubuntu-and-os-x/](http://www.acme-dot.com/building-openwrt-14-07-barrier-breaker-on-ubuntu-and-os-x/) and were tested on Mountain Lion and Yosemite.
 
-Step zero, if you will, is installing XCode and its command-line tools, if you haven't yet. Then, [install MacPorts](https://www.macports.org/install.php). It seems also that some configure scripts call the Java compiler, which results in a few popups during the build if you do not have the JDK installed. It doesn't seem to affect anything, though.
+Step zero, if you will, is installing XCode and its command-line tools (`xcode-select --install`, apparently), if you haven't yet. Then, [install MacPorts](https://www.macports.org/install.php). It seems also that some configure scripts call the Java compiler, which results in a few popups during the build if you do not have the JDK installed. It doesn't seem to affect anything, though.
 
 Step one is to create and mount the disk image:
 
