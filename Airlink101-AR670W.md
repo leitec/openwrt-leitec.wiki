@@ -17,6 +17,14 @@ This fork is stable and fully functional on the AR670W. The hardware components 
 * **JTAG:** yes, unpopulated
 * **Serial:** 57600bps, populated, Linux sees as ttyS1
 
+```
+Pin 1	Rx
+Pin 2	ABSENT
+Pin 3	3.3V
+Pin 4	GND
+Pin 5	Tx
+```
+
 ### Factory firmware flash map
 
 ### Firmware info
