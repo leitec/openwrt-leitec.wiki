@@ -69,7 +69,6 @@ Here's an example of how to load a file `firmware.bin` via TFTP onto flash. In t
 setenv ipaddr 192.168.1.1
 setenv serverip 192.168.1.100
 tftp 8a800000 firmware.bin
-protect off bc450000 bc7fffff
 erase bc450000 bc7fffff
 cp.b 8a800000 bc450000 $(filesize)
 bootm
