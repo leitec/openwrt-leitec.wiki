@@ -66,12 +66,11 @@ The one critical thing is to **NEVER**, **_EVER_** unprotect the u-Boot partitio
 
 The "safe" flash area is `0xBC450000-0xBC7FFFFF`. This is the kernel, rootfs and the two NVRAM partitions. This is the area that you can effectively screw up and recover, provided you have the serial console working. Without the console, though, a broken firmware means a broken router. The bootloader doesn't have any way to recover without the console. There's a TFTP _client_ but not a TFTP _server_, and the client doesn't try to do anything on its own when it finds an unbootable flash. There doesn't seem to be any sort of procedure with the reset button or whatnot to bring it into recovery mode, either.
 
-Here's an example of how to load a file `firmware.bin` via TFTP onto flash. In this example, the TFTP server is a PC at 192.168.1.100 (defaults to 192.168.3.79) and the client takes 192.168.1.1 (defaults to 192.168.3.244). `0x8a800000` is a safe RAM address to load things into. Images flashed this way must begin with a uImage header and not the 32-byte Gemtek header.
+Here's an example of how to load a file `firmware.bin` via TFTP onto flash. In this example, the TFTP server is a PC at 192.168.1.100 (defaults to 192.168.3.79) and the client takes 192.168.1.1 (defaults to 192.168.3.244). You can use `saveenv` to store these values after using `setenv`. `0x8a800000` is a safe RAM address to load things into. Images flashed this way must begin with a uImage header and not the 32-byte Gemtek header.
 ```
 setenv ipaddr 192.168.1.1
 setenv serverip 192.168.1.100
 tftp 8a800000 firmware.bin
-protect off bc450000 bc7fffff
 erase bc450000 bc7fffff
 cp.b 8a800000 bc450000 $(filesize)
 bootm
