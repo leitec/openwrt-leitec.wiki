@@ -7,3 +7,5 @@ This fork currently exists because Attitude Adjustment is the last release that 
 Basic build instructions can be found in the wiki index. Please see also the [First Login](http://wiki.openwrt.org/doc/howto/firstlogin) page on the OpenWrt wiki.
 
 There is also the OpenWrt [buildroot usage guide](http://wiki.openwrt.org/doc/howto/build).
+
+**New** experimental binaries (including a few packages) are available: [http://staticky.com/dl/openwrt-leitec/12.09.1/ramips/rt288x/](http://staticky.com/dl/openwrt-leitec/12.09.1/ramips/rt288x/)
