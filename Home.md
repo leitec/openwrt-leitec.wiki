@@ -8,4 +8,4 @@ Basic build instructions can be found in the wiki index. Please see also the [Fi
 
 There is also the OpenWrt [buildroot usage guide](http://wiki.openwrt.org/doc/howto/build).
 
-**New** experimental binaries (including a few packages) are available: [http://staticky.com/dl/openwrt-leitec/12.09.1/ramips/rt288x/](http://staticky.com/dl/openwrt-leitec/12.09.1/ramips/rt288x/)
+**New:** experimental binaries (including a few packages) are available: [http://staticky.com/dl/openwrt-leitec/12.09.1/ramips/rt288x/](http://staticky.com/dl/openwrt-leitec/12.09.1/ramips/rt288x/)
