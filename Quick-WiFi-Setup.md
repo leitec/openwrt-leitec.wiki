@@ -21,7 +21,7 @@ wireless.@wifi-iface[0].encryption=none
 root@OpenWrt:~# 
 ```
 
-The following parameters will set up a network on channel 6 with SSID `OpenWrt` and a WPA2 PSK `thisisatest`. Since I am in the US, I set the country code to `US`. To get access to your locally-allowed channels and power, use whatever your country code is instead. This is especially important when using 5GHz channels on the AR725W.
+The following parameters will set up a network on channel 6 with SSID `OpenWrt` and a WPA2 PSK `thisisatest`. Since I am in the US, I set the country code to `US`. To get access to your locally-allowed channels and power, use your country code instead. This is especially important when using 5GHz channels on the AR725W.
 
 ```
 root@OpenWrt:~# uci set wireless.@wifi-iface[0].ssid='OpenWrt'
