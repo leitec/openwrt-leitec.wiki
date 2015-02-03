@@ -1,4 +1,4 @@
-One important difference between OpenWrt and the factory firmware (and DD-WRT, in the case of the AR670W) is that OpenWrt does not use hardware drivers provided by Ralink. This is partly because Ralink's own code would never meet the Linux kernel's quality standards and are written for old kernel versions. There's also the fact that it is either murkily "GPL" (i.e. found in a "GPL" tarball, but with no or conflicting licenses in the source files) or not at all (binaries), which means it can't legally be used in a third-party product like OpenWrt.
+One important difference between OpenWrt and the factory firmware is that OpenWrt does not use hardware drivers provided by Ralink. This is partly because Ralink's own code would never meet the Linux kernel's quality standards and are written for old kernel versions. There's also the fact that it is either murkily "GPL" (i.e. found in a "GPL" tarball, but with no or conflicting licenses in the source files) or not at all (binaries), which means it can't legally be used in a third-party product like OpenWrt.
 
 OpenWrt long ago moved away from using factory drivers to using in-tree Linux implementations and/or in-house drivers. The latter are often merged into the Linux kernel, a testament to the quality of the work. Having these open drivers is very important to development and allows unencumbered firmware distribution.
 
@@ -12,7 +12,7 @@ Factory firmware | OpenWrt-leitec AA r42647 | OpenWrt BB r42625 | CC r43586  | C
 ---------------- | ------------------------ | ------------------| -----------| ----------
 90Mbit/sec       | 64Mbit/sec               | 45Mbit/sec        | 40Mbit/sec | 46Mbit/sec
 
-Much to my surprise, the older code in Attitude Adjustment is actually faster. This is despite the many improvements in OpenWrt since AA. Still, this is 26Mbit/sec slower than the factory FW, which is remarkably close to wire speed.
+Much to my surprise, the older code in Attitude Adjustment is actually faster. This is despite the many improvements in OpenWrt since AA. Still, this is 26Mbit/sec slower than the factory FW, which is remarkably close to wire speed. For comparison, DD-WRT on the AR670W (very similar to the AR725W) handled about 50Mbit/sec, so they are apparently not using Ralink's enhanced NAT--at least not on that (admittedly old) build. Modern builds appear to be totally broken on that model.
 
 The addition of nf_conntrack_rtcache in Chaos Calmer r43587 provided a 6MBit/sec boost, but it isn't enough to counteract the general slowdown since both Attitude Adjustment (kernel 3.3) and Barrier Breaker (kernel 3.10).
 
