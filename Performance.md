@@ -12,7 +12,7 @@ Factory firmware | OpenWrt-leitec AA r42647 | OpenWrt BB r42625 | CC r43586  | C
 ---------------- | ------------------------ | ------------------| -----------| ----------
 90Mbit/sec       | 64Mbit/sec               | 45Mbit/sec        | 40Mbit/sec | 46Mbit/sec
 
-Much to my surprise, the older code in Attitude Adjustment is actually faster. This is despite the many improvements in OpenWrt since AA. Still, this is 26Mbit/sec slower than the factory FW, which is remarkably close to wire speed. For comparison, DD-WRT on the AR670W (very similar to the AR725W) handled about 50Mbit/sec, so they are apparently not using Ralink's enhanced NAT--at least not on that (admittedly old) build. Modern builds appear to be totally broken on that model.
+Much to my surprise, the older code in Attitude Adjustment is actually faster. This is despite the many improvements in OpenWrt since AA. Still, this is 26Mbit/sec slower than the factory FW, which is remarkably close to wire speed. For comparison, DD-WRT r15693 on the AR670W (very similar to the AR725W) handled about 50Mbit/sec, so they are apparently not using Ralink's enhanced NAT--at least not on that (admittedly old) build. Modern builds appear to be totally broken on that model.
 
 The addition of nf_conntrack_rtcache in Chaos Calmer r43587 provided a 6MBit/sec boost, but it isn't enough to counteract the general slowdown since both Attitude Adjustment (kernel 3.3) and Barrier Breaker (kernel 3.10).
 
