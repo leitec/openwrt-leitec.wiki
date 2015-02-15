@@ -6,7 +6,7 @@ Please see "Pages" for the index.
 
 This fork currently exists because Attitude Adjustment is the last release that can provide basic routing functions on RT2880 boards with only 16MB. Those would be the WRT100, WRT110 and WRT160N v2. For the AR670W and AR725W I recommend going with the upstream trunk release or Barrier Breaker (in the case of the AR725W).
 
-Basic build instructions can be found in the wiki index. Please see also the [First Login](http://wiki.openwrt.org/doc/howto/firstlogin) page on the OpenWrt wiki.
+Basic build instructions can be found in the wiki index. Please see also the [First Login](http://wiki.openwrt.org/doc/howto/firstlogin) page on the OpenWrt wiki. A user has also created a guide for newbies at [jakko.me](https://jakko.me/setting-up-openwrt-on-a-wrt110-and-other-ralink-based-routers/).
 
 There is also the OpenWrt [buildroot usage guide](http://wiki.openwrt.org/doc/howto/build).
 
