@@ -35,4 +35,4 @@ This, by the way, is also why support in trunk was tricky. The `mtd` split code 
 
 ### u-Boot
 
-Another annoying quirk is that u-Boot is further limited and doesn't have a way to drop into a command prompt (or none that I have found). It does, however, feature a HTTP recovery mechanism triggered by the reset button or a key at the serial console that was very helpful while testing.
+I thought for a long time that there was no way to drop into the u-boot console. It turns out that after triggering the HTTP recovery mechanism (hold down reset or the Esc key while powering up the device), you can hit 'q' to drop into the console. From there, I could load images over TFTP as I could on the AR725W. Note that there is no u-boot environment stored on flash, so you will likely have to set the `serverip` variable every time (or configure an alias on your TFTP server) to match your set-up. Also note that it can load standard u-boot images.
